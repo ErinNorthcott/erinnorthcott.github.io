@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400&family=Caveat:wght@500;600&family=Karla:wght@200..600&family=Permanent+Marker&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=433" />
+  <link rel="stylesheet" href="../style.css?v=435" />
   <link rel="canonical" href="https://erinnorthcott.com/offerings/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Erin Northcott" />
@@ -261,45 +261,90 @@
         '<ul class="offer__list">' + items(c.includes) + '</ul>' +
         '<p class="offer__cta">' + book(c.button) + '</p>';
 
+      /* the cards: photo, name, tagline, blurb, and "Learn more" */
       document.getElementById('offer-packages').innerHTML = D.packages.map(function (p) {
-        var panel = 'offer-panel-' + p.id;
+        var img = '<img src="' + esc(p.image) + '" data-fallback="' + esc(p.fallback) +
+            '" onerror="if(this.dataset.fallback&&this.getAttribute(\'src\')!==this.dataset.fallback)this.src=this.dataset.fallback" alt="" loading="lazy" decoding="async" />';
         return '<li class="offer__card reveal" id="' + esc(p.id) + '">' +
-          '<figure class="offer__photo"><img src="' + esc(p.image) + '" data-fallback="' + esc(p.fallback) +
-            '" onerror="if(this.dataset.fallback&&this.getAttribute(\'src\')!==this.dataset.fallback)this.src=this.dataset.fallback" alt="" loading="lazy" decoding="async" /></figure>' +
+          '<figure class="offer__photo">' + img + '</figure>' +
           '<div class="offer__body">' +
             '<h3 class="offer__name">' + esc(p.name) + '</h3>' +
             (p.tagline ? '<p class="offer__tagline">' + txt(p.tagline) + '</p>' : '') +
             '<p class="offer__blurb">' + txt(p.blurb) + '</p>' +
-            '<button class="offer__more" type="button" aria-expanded="false" aria-controls="' + panel + '">' +
+            '<button class="offer__more" type="button" data-sheet="' + esc(p.id) + '" aria-haspopup="dialog">' +
               '<span class="offer__morelabel">Learn more</span><span class="offer__chev" aria-hidden="true"></span></button>' +
-            '<div class="offer__panel" id="' + panel + '" role="region" aria-label="' + esc(p.name) + ' details"><div class="offer__panelin">' +
-              paras(p.description, 'offer__p') +
-              '<p class="depth__includes">Includes:</p>' +
-              '<ul class="offer__list">' + items(p.includes) + '</ul>' +
-              paras(p.details, 'offer__p') +
-              '<p class="offer__price">' + txt(p.price) + (p.term ? '<span class="offer__term">' + txt(p.term) + '</span>' : '') + '</p>' +
-              '<p class="offer__cta">' + book(p.button) + '</p>' +
-            '</div></div>' +
           '</div>' +
         '</li>';
       }).join('');
 
-      /* photo slot: each img's onerror swaps to its fallback until the real file is uploaded */
+      /* the detail sheet: one page per package, all built now (so the
+         booking buttons exist before hbmodal.js wires them), one shown at a time */
+      var sheet = document.createElement('div');
+      sheet.className = 'sheet';
+      sheet.id = 'offer-sheet';
+      sheet.setAttribute('aria-hidden', 'true');
+      sheet.innerHTML =
+        '<div class="sheet__backdrop" data-sheet-close></div>' +
+        '<div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">' +
+          '<button class="sheet__close" type="button" data-sheet-close aria-label="Close">' +
+            '<span></span><span></span></button>' +
+          D.packages.map(function (p) {
+            return '<article class="sheet__page" data-page="' + esc(p.id) + '" hidden>' +
+              '<div class="sheet__scroll">' +
+                '<figure class="sheet__photo"><img src="' + esc(p.image) + '" data-fallback="' + esc(p.fallback) +
+                  '" onerror="if(this.dataset.fallback&&this.getAttribute(\'src\')!==this.dataset.fallback)this.src=this.dataset.fallback" alt="" loading="lazy" decoding="async" /></figure>' +
+                '<div class="sheet__text">' +
+                  (p.tagline ? '<p class="offer__tagline">' + txt(p.tagline) + '</p>' : '') +
+                  '<h2 class="sheet__name">' + esc(p.name) + '</h2>' +
+                  '<p class="offer__blurb">' + txt(p.blurb) + '</p>' +
+                  paras(p.description, 'offer__p') +
+                  '<p class="depth__includes">Includes:</p>' +
+                  '<ul class="offer__list">' + items(p.includes) + '</ul>' +
+                  paras(p.details, 'offer__p') +
+                '</div>' +
+              '</div>' +
+              '<div class="sheet__foot">' +
+                '<p class="offer__price">' + txt(p.price) + (p.term ? '<span class="offer__term">' + txt(p.term) + '</span>' : '') + '</p>' +
+                '<p class="offer__cta">' + book(p.button) + '</p>' +
+              '</div>' +
+            '</article>';
+          }).join('') +
+        '</div>';
+      document.body.appendChild(sheet);
 
-      /* drop-downs: one open at a time */
-      var buttons = document.querySelectorAll('.offer__more');
-      function set(btn, open) {
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.querySelector('.offer__morelabel').textContent = open ? 'Close' : 'Learn more';
-        btn.closest('.offer__card').classList.toggle('is-open', open);
-      }
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var opening = btn.getAttribute('aria-expanded') !== 'true';
-          buttons.forEach(function (b) { if (b !== btn) set(b, false); });
-          set(btn, opening);
+      var lastBtn = null;
+      function openSheet(id, btn) {
+        lastBtn = btn || null;
+        sheet.querySelectorAll('.sheet__page').forEach(function (pg) {
+          var on = pg.getAttribute('data-page') === id;
+          pg.hidden = !on;
+          if (on) {
+            pg.querySelector('.sheet__name').id = 'sheet-title';
+            pg.querySelector('.sheet__scroll').scrollTop = 0;
+            pg.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+          } else {
+            var n = pg.querySelector('.sheet__name'); if (n.id === 'sheet-title') n.removeAttribute('id');
+          }
         });
+        sheet.classList.add('is-open');
+        sheet.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('sheet-open');
+        sheet.querySelector('.sheet__close').focus({ preventScroll: true });
+      }
+      function closeSheet() {
+        if (!sheet.classList.contains('is-open')) return;
+        sheet.classList.remove('is-open');
+        sheet.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('sheet-open');
+        if (lastBtn) lastBtn.focus({ preventScroll: true });
+      }
+      document.querySelectorAll('.offer__more').forEach(function (btn) {
+        btn.addEventListener('click', function () { openSheet(btn.getAttribute('data-sheet'), btn); });
       });
+      sheet.querySelectorAll('[data-sheet-close]').forEach(function (el) { el.addEventListener('click', closeSheet); });
+      /* booking from inside the sheet: close it, HoneyBook opens in its place */
+      sheet.querySelectorAll('.js-hb-trigger').forEach(function (a) { a.addEventListener('click', closeSheet); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
     })();
     </script>
   </main>

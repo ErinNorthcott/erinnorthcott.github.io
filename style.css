@@ -8898,3 +8898,130 @@ html body.is-offerings .offer__intro {
   line-height: 1.12;
   letter-spacing: -.005em;
 }
+
+/* ==========================================================================
+   OFFERINGS detail sheet (2026-12-03): "Learn more" opens a page that sits
+   over all the cards instead of a drop-down. Desktop: a large white card
+   floating on a blurred cream veil. Phones: the whole screen. The text
+   scrolls; the price and booking button stay pinned at the foot.
+   z-index 60: over the nav (50), under the HoneyBook modal (1000).
+   ========================================================================== */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  pointer-events: none;
+}
+.sheet.is-open { visibility: visible; pointer-events: auto; }
+body.sheet-open { overflow: hidden; }
+.sheet__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(250, 243, 238, .72);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.sheet.is-open .sheet__backdrop { opacity: 1; }
+.sheet__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 4rem, 860px);
+  height: min(100% - 4rem, 920px);
+  background: #fff;
+  border: 1px solid rgba(201, 168, 76, .5);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(120, 80, 60, .18);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px) scale(.985);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.16,.64,.28,1);
+}
+.sheet.is-open .sheet__panel { opacity: 1; transform: none; }
+.sheet__page { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.sheet__page[hidden] { display: none; }
+.sheet__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,168,76,.55) transparent;
+}
+.sheet__photo { margin: 0; aspect-ratio: 16 / 7; overflow: hidden; background: var(--t-blush, #f7e7df); }
+.sheet__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sheet__text {
+  width: min(100% - 3rem, 60ch);
+  margin: 0 auto;
+  padding: clamp(1.8rem, 4vw, 2.8rem) 0 2.4rem;
+}
+.sheet__text .offer__tagline { margin: 0 0 .5rem; }
+.sheet__name {
+  margin: 0;
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7vw, 3.4rem);
+  line-height: 1.1;
+  color: var(--t-ink, #3d332b);
+}
+.sheet__text .offer__blurb { margin: .9rem 0 1.6rem; font-size: 1.18rem; }
+.sheet__text .depth__includes { margin-top: 1.6rem; }
+.sheet__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2.4rem;
+  flex-wrap: wrap;
+  padding: 1.1rem 1.5rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(201, 168, 76, .32);
+  background: #fff;
+}
+.sheet__foot .offer__price { margin: 0; font-size: 1.25rem; }
+.sheet__foot .offer__cta { margin: 0; }
+html body.is-offerings .sheet .temple__book { margin-top: 0; white-space: nowrap; }
+
+.sheet__close {
+  position: absolute;
+  top: .9rem; right: .9rem;
+  z-index: 2;
+  width: 44px; height: 44px;
+  display: grid;
+  place-content: center;
+  padding: 0;
+  border: 1px solid rgba(201, 168, 76, .5);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: #3d332b;
+  cursor: pointer;
+  transition: background .3s ease, border-color .3s ease;
+}
+.sheet__close:hover, .sheet__close:focus-visible { background: #fff; border-color: var(--gold); }
+.sheet__close span {
+  grid-area: 1 / 1;
+  width: 18px; height: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.sheet__close span + span { transform: rotate(-45deg); }
+
+@media (max-width: 640px) {
+  .sheet__panel { width: 100%; height: 100%; border: 0; border-radius: 0; }
+  .sheet__photo { aspect-ratio: 16 / 10; }
+  .sheet__foot { gap: .6rem; padding-top: .9rem; }
+  .sheet__foot .offer__price { font-size: 1.1rem; }
+  .sheet__foot .offer__term { display: inline; margin: 0 0 0 .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet__backdrop, .sheet__panel { transition: none; }
+}
+/* the card button now opens a page, so its arrow points right, not down */
+body.is-offerings .offer__chev { transform: translateX(-2px) rotate(-45deg); }
+.sheet__close:focus { outline: none; }
+.sheet__close:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
