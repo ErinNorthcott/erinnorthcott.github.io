@@ -8731,3 +8731,134 @@ body.is-offerings .offer__circle { background: #fff; }
    so it follows the ink-to-ivory dusk shift like the name did. */
 .nav__name:has(.nav__mark) { display: inline-flex; align-items: center; line-height: 0; letter-spacing: 0; }
 .nav__mark { display: block; width: clamp(2.3rem, 3.2vw, 2.8rem); height: auto; fill: currentColor; }
+
+/* OFFERINGS: package cards drift in from the sides (2026-12-02). Odd cards
+   come from the left, even from the right, which on desktop is simply each
+   column from its own side; on phones they alternate down the page. The
+   right-hand card waits a beat so a row arrives as a pair, not at once.
+   The band clips sideways so the off-screen start never adds a scrollbar. */
+body.is-offerings .offer__band--packages { overflow-x: clip; }
+body.is-offerings .offer__card.reveal {
+  opacity: 0;
+  transform: translateX(-70px);
+  transition: opacity 1.4s cubic-bezier(.16,.64,.28,1), transform 1.4s cubic-bezier(.16,.64,.28,1);
+}
+body.is-offerings .offer__card.reveal:nth-child(even) {
+  transform: translateX(70px);
+  transition-delay: .18s;
+}
+body.is-offerings .offer__card.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  body.is-offerings .offer__card.reveal,
+  body.is-offerings .offer__card.reveal:nth-child(even) { transform: none; transition: opacity .6s ease; transition-delay: 0s; }
+}
+
+/* ==========================================================================
+   PHONE MENU (2026-12-02): nav.js folds the links behind a two-line burger
+   at ≤640px and opens a full-screen cream menu. html.has-menu is only set
+   once nav.js runs, so without JS the old wrapped row of links remains.
+   ========================================================================== */
+.nav__burger, .menu { display: none; }
+
+@media (max-width: 640px) {
+  html.has-menu .nav { flex-direction: row; align-items: center; gap: 1rem; }
+  html.has-menu .nav__links { display: none; }
+
+  .nav__burger {
+    display: grid;
+    place-content: center;
+    gap: 7px;
+    width: 44px; height: 44px;
+    margin-right: -10px;              /* optical: the lines sit on the bar's edge */
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--ink);
+    color: color-mix(in oklab, var(--ink), #fdf6e8 calc(var(--dusk, 0) * 100%));
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav.is-over .nav__burger { color: #fff8ee; }
+  body.is-ceremony .nav__burger { color: var(--t-ink); }
+  body.is-daniel .nav__burger { color: var(--d-ink); }
+  .nav__burger span {
+    display: block;
+    width: 26px; height: 1px;
+    background: currentColor;
+    transition: transform .45s cubic-bezier(.16,.64,.28,1);
+  }
+  body.menu-open .nav__burger span:first-child { transform: translateY(4px) rotate(45deg); }
+  body.menu-open .nav__burger span:last-child  { transform: translateY(-4px) rotate(-45deg); }
+
+  /* while open, the bar turns to the menu's cream so the logo and the
+     close mark read on it, whatever page or scroll position you opened from */
+  body.menu-open { overflow: hidden; }
+  html body.menu-open .nav {
+    background: #faf3ee;
+    border-bottom-color: rgba(199,116,94,.34);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html body.menu-open .nav .nav__name,
+  html body.menu-open .nav .nav__burger { color: #3d332b; }
+
+  .menu {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 49;                      /* under the bar (50), over everything else */
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--nav-h, 4.5rem) + 1rem) 2rem 3rem;
+    background:
+      radial-gradient(70% 55% at 0% 30%,  rgba(248,186,150,.45) 0%, rgba(250,243,238,0) 70%),
+      radial-gradient(70% 55% at 100% 80%, rgba(255,205,88,.32) 0%, rgba(250,243,238,0) 70%),
+      #faf3ee;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .45s ease, visibility 0s linear .45s;
+  }
+  body.menu-open .menu {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .45s ease, visibility 0s;
+  }
+  .menu__links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+  }
+  .menu__link {
+    position: relative;
+    font-family: 'Instrument Serif', 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 2.4rem;
+    line-height: 1.1;
+    color: #3d332b;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s cubic-bezier(.16,.64,.28,1), color .3s ease;
+  }
+  body.menu-open .menu__link {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(.12s + var(--i, 0) * .07s);
+  }
+  .menu__link:hover,
+  .menu__link:focus-visible { color: #bf5468; }
+  /* the page you are on: a short gold rule under it */
+  .menu__link--here::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: -.45rem;
+    width: 1.6rem; height: 1px;
+    background: #c9a84c;
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .menu, .menu__link, .nav__burger span { transition: none !important; }
+  .menu__link { transform: none; }
+}
