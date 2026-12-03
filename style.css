@@ -8725,3 +8725,9 @@ body.is-offerings .offer__circle { background: #fff; }
   body.is-offerings .offer__circle .offer__list li { padding: .5rem 0; text-align: center; }
   body.is-offerings .offer__circle .depth__includes { text-align: center; }
 }
+
+/* NAV MARK (2026-12-02): her rose-in-a-circle logo replaces the spelled-out
+   name at the top left of every page. Takes the nav's colour (currentColor),
+   so it follows the ink-to-ivory dusk shift like the name did. */
+.nav__name:has(.nav__mark) { display: inline-flex; align-items: center; line-height: 0; letter-spacing: 0; }
+.nav__mark { display: block; width: clamp(2.3rem, 3.2vw, 2.8rem); height: auto; fill: currentColor; }
