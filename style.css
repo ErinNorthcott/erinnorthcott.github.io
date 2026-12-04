@@ -2243,7 +2243,7 @@ body.is-ceremony .reveal {
   display: block;
   margin: clamp(1.1rem, 2.4vw, 1.7rem) 0 0;
   font-family: var(--body);            /* Archivo: Menlo is for nav and tiny labels only (2026-09-09) */
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   font-size: clamp(1.05rem, 2.2vw, 1.45rem);
   letter-spacing: .01em;
