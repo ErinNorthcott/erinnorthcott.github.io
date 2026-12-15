@@ -9181,3 +9181,11 @@ html body.is-ceremony .depth--single { width: min(100% - 2rem, 820px); }
 @media (min-width: 861px) {
   html body.is-ceremony .temple__band--guide2 .temple__portrait { align-self: start; }
 }
+
+/* "Below are some examples…" in the hero subheading's face (2026-12-15) */
+html body.is-offerings .offer__intro {
+  width: min(100% - 3rem, 40rem);
+  font-family: var(--body); font-style: normal; font-weight: 400;
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem); line-height: 1.45;
+  letter-spacing: .01em; color: var(--t-body); text-wrap: balance;
+}
