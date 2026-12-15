@@ -9174,3 +9174,10 @@ html body.is-offerings .offer__card .offer__more { margin-top: auto; align-self:
 
 /* IC: The Circle card wider (2026-12-15), was 560px */
 html body.is-ceremony .depth--single { width: min(100% - 2rem, 820px); }
+
+/* IC Your Guide part two (2026-12-15): opening "My relevant training" must
+   not move erin2.jpg. The grid centred the photo against the text, so the
+   photo slid down as the list opened; pinned to the top of its row instead. */
+@media (min-width: 861px) {
+  html body.is-ceremony .temple__band--guide2 .temple__portrait { align-self: start; }
+}
