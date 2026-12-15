@@ -9164,3 +9164,10 @@ body.is-offerings .pillars--why .pillar__card { min-height: 19rem; }
   body.is-offerings .pillars--why { grid-template-columns: 1fr; padding-left: 0; }
   body.is-offerings .pillars--why .pillar__card { min-height: 15rem; }
 }
+
+/* Packages cards all the same size (2026-12-15): every row as tall as the
+   tallest card, Learn more pinned to the bottom of each */
+html body.is-offerings .offer__grid { align-items: stretch; grid-auto-rows: 1fr; }
+html body.is-offerings .offer__card { display: flex; flex-direction: column; height: 100%; }
+html body.is-offerings .offer__card .offer__body { flex: 1; display: flex; flex-direction: column; }
+html body.is-offerings .offer__card .offer__more { margin-top: auto; align-self: flex-start; }
