@@ -9171,3 +9171,6 @@ html body.is-offerings .offer__grid { align-items: stretch; grid-auto-rows: 1fr;
 html body.is-offerings .offer__card { display: flex; flex-direction: column; height: 100%; }
 html body.is-offerings .offer__card .offer__body { flex: 1; display: flex; flex-direction: column; }
 html body.is-offerings .offer__card .offer__more { margin-top: auto; align-self: flex-start; }
+
+/* IC: The Circle card wider (2026-12-15), was 560px */
+html body.is-ceremony .depth--single { width: min(100% - 2rem, 820px); }
