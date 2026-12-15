@@ -9144,3 +9144,11 @@ body.is-ceremony .consult p + p { margin-top: .9rem; }
   body.is-ceremony .temple__band--guide2 .temple__portrait { order: 1; }
 }
 body.is-ceremony .temple__band--guide2 { padding-top: 0; }
+
+/* Offerings closing heading set like the quote above it (2026-12-15) */
+html body.is-offerings .offer__band--close .temple__measure { width: min(100% - 3rem, 40rem); }
+html body.is-offerings .offer__band--close .offer__closeh {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.35;
+  letter-spacing: normal; text-transform: none; color: var(--t-ink); text-wrap: balance;
+}
