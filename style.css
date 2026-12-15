@@ -9156,7 +9156,7 @@ html body.is-offerings .offer__band--close .offer__closeh {
 /* Offerings "Why work within a package?" as flip cards, same as the IC
    Three Pillars (2026-12-15): four across, two by two on mid widths */
 body.is-offerings .pillars--why { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100% - 4rem, 1180px); }
-body.is-offerings .pillars--why .pillar__card { min-height: 17rem; }
+body.is-offerings .pillars--why .pillar__card { min-height: 19rem; }
 @media (max-width: 1100px) and (min-width: 861px) {
   body.is-offerings .pillars--why { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100% - 4rem, 760px); }
 }
