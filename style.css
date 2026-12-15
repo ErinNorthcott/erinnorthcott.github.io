@@ -9042,3 +9042,62 @@ body.is-daniel .dan__sec--paper .dan__caption {
   color: rgba(43,32,25,.82);
   transform: rotate(-1.2deg);
 }
+
+/* OFFERINGS copy update (2026-12-15, her "Rewiring Relationship Patterns
+   Packages" file): "Begin" over The Circle, the Circle's notes beneath it,
+   a Packages intro, Why a package + quote, and Woman's work. */
+body.is-offerings .offer__begin .temple__eyebrow { justify-content: center; }
+body.is-offerings .offer__begin .temple__eyebrow::before,
+body.is-offerings .offer__pkgintro .temple__eyebrow::before,
+body.is-offerings .offer__band--why .temple__eyebrow::before,
+body.is-offerings .offer__band--woman .temple__eyebrow::before { display: none; }
+body.is-offerings .offer__pkgintro .temple__eyebrow,
+body.is-offerings .offer__band--why .temple__eyebrow,
+body.is-offerings .offer__band--woman .temple__eyebrow { justify-content: center; }
+body.is-offerings .offer__notes { margin-top: clamp(2.4rem, 6vw, 3.6rem); }
+.offer__fine { font-size: .92rem; color: var(--t-ink-soft); }
+.offer__ask {
+  margin: 1.8rem 0 .2rem;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.3rem;
+  color: var(--t-ink);
+}
+a.offer__more { text-decoration: none; }
+.offer__next {
+  margin: 2rem auto 0;
+  max-width: 34ch;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  line-height: 1.45;
+  color: var(--t-ink);
+  text-wrap: balance;
+}
+body.is-offerings .offer__pkgintro { margin-bottom: clamp(2rem, 5vw, 3rem); }
+.offer__list strong, .offer__p strong { font-weight: 600; }
+.offer__p a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .2em; }
+.offer__p a:hover { color: #000; }
+body.is-offerings .offer__how { margin-top: 1.8rem; }
+body.is-offerings .offer__askline { margin-top: 1.4rem; font-style: italic; }
+.offer__quote {
+  width: min(100% - 3rem, 40rem);
+  margin: clamp(3rem, 8vw, 5rem) auto 0;
+  text-align: center;
+}
+.offer__quote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1.35;
+  color: var(--t-ink);
+  text-wrap: balance;
+}
+body.is-offerings .offer__band--why,
+body.is-offerings .offer__band--woman { padding-block: clamp(3rem, 8vh, 5.5rem); }
