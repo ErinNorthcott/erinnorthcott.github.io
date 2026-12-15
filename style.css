@@ -9136,3 +9136,11 @@ html body.is-ceremony .faq--training { width: 100%; margin: clamp(1.6rem, 3vw, 2
 }
 .training li strong { font-weight: 600; }
 body.is-ceremony .consult p + p { margin-top: .9rem; }
+
+/* Your Guide, part two (2026-12-15): photo on the right on desktop so the
+   two halves of her bio mirror each other; phones stack photo first. */
+@media (min-width: 861px) {
+  body.is-ceremony .temple__band--guide2 .temple__guide { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
+  body.is-ceremony .temple__band--guide2 .temple__portrait { order: 1; }
+}
+body.is-ceremony .temple__band--guide2 { padding-top: 0; }
