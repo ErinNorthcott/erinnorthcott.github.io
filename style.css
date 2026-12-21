@@ -6949,6 +6949,9 @@ html body.is-temple-light .temple__book { --tal-solid: #ffca2c; }
 html body.is-ceremony .temple__book.temple__book--rose { --tal-solid: #BF5468; --tal-hover-ink: #BF5468; color: #fff; }
 html body.is-ceremony .temple__book.temple__book--rose:hover, html body.is-ceremony .temple__book.temple__book--rose:focus-visible { color: #BF5468; }
 html body.is-ceremony .temple__book.temple__book--rose:active { color: #fff; }
+html body.is-ceremony .btn-enter.depth__morebtn { --tal-solid: #BF5468; --tal-hover-ink: #BF5468; color: #fff; }
+html body.is-ceremony .btn-enter.depth__morebtn:hover, html body.is-ceremony .btn-enter.depth__morebtn:focus-visible { color: #BF5468; }
+html body.is-ceremony .btn-enter.depth__morebtn:active { color: #fff; }
 
 /* the arch overlay never takes the pointer (2026-09-10): its frame and wall
    sat over the hero's Book a Complimentary Call button and swallowed every
