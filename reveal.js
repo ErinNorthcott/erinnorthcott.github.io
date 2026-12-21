@@ -60,6 +60,13 @@
       v.src = v.dataset.src;
       v.load();
       const go = () => v.play().catch(() => {});
+      /* data-loops="2": play that many times, then rest on the last frame */
+      const loops = parseInt(v.dataset.loops, 10);
+      if (loops > 0) {
+        v.loop = false;
+        let n = 1;
+        v.addEventListener('ended', () => { if (n < loops) { n++; v.currentTime = 0; go(); } });
+      }
       if (v.readyState >= 2) go(); else v.addEventListener('canplay', go, { once: true });
     };
     if ('IntersectionObserver' in window) {
